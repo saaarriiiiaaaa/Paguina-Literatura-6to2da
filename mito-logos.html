@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Del Mito al Logos — Los Primeros Filósofos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; background: #f5f0e8; color: #2c2c2c; line-height: 1.75; }
+
+    .portada {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e8d5b0;
+      padding: 2rem;
+    }
+    .portada h1 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: 0.08em; text-transform: uppercase; color: #f0c060; text-shadow: 0 2px 12px rgba(0,0,0,0.6); margin-bottom: 1rem; }
+    .portada .subtitulo { font-size: 1.1rem; font-style: italic; color: #c8b98a; }
+    .portada .divider { width: 120px; height: 3px; background: #f0c060; margin: 1.2rem auto; border-radius: 2px; }
+
+    .btn-volver {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.6rem;
+      background: #f0c060;
+      color: #1a1a2e;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-volver:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,192,96,0.4); }
+
+    .contenido { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .contenido h2 { font-size: 1.8rem; color: #5a3e1b; border-left: 5px solid #f0c060; padding-left: 0.8rem; margin: 2.5rem 0 1rem; }
+    .contenido h3 { font-size: 1.3rem; color: #5a3e1b; margin: 2rem 0 0.6rem; }
+    .contenido p { margin-bottom: 1.2rem; font-size: 1.05rem; text-align: justify; }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      margin: 1.5rem 0;
+    }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    .cita {
+      background: #fff;
+      border-left: 5px solid #f0c060;
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: #5a3e1b;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .dos-columnas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) { .dos-columnas { grid-template-columns: 1fr; } }
+
+    .columna-card {
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .columna-card.mito { background: #2c1a0e; color: #e8d5b0; }
+    .columna-card.logos { background: #0f3460; color: #e8d5b0; }
+    .columna-card h3 { color: #f0c060; margin-bottom: 1rem; font-size: 1.2rem; }
+    .columna-card ul { list-style: none; padding: 0; }
+    .columna-card ul li { padding: 0.35rem 0; padding-left: 1.2rem; position: relative; font-size: 0.95rem; }
+    .columna-card ul li::before { content: '▸'; position: absolute; left: 0; color: #f0c060; }
+
+    table.comparativo { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; box-shadow: 0 2px 10px rgba(0,0,0,0.08); overflow: hidden; }
+    table.comparativo thead { background: #1a1a2e; color: #f0c060; }
+    table.comparativo th, table.comparativo td { padding: 0.8rem 1rem; text-align: left; }
+    table.comparativo tbody tr:nth-child(even) { background: #f9f5ee; }
+    table.comparativo tbody tr:hover { background: #fef3d0; }
+
+    footer { text-align: center; padding: 1.5rem; background: #1a1a2e; color: #a89878; font-size: 0.85rem; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p class="subtitulo">Los Primeros Filósofos</p>
+    <div class="divider"></div>
+    <h1>Del Mito al Logos</h1>
+    <div class="divider"></div>
+    <p class="subtitulo">El nacimiento del pensamiento racional en la antigua Grecia</p>
+    <a href="index.html" class="btn-volver">← Volver al inicio</a>
+  </div>
+</section>
+
+<main class="contenido">
+
+  <h2>¿Qué significa el paso del mito al logos?</h2>
+  <p>
+    En la antigua Grecia, la palabra <strong>mito</strong> (μῦθος, <em>mythos</em>) designaba un relato o narración,
+    generalmente protagonizado por dioses, héroes y fuerzas sobrenaturales, que explicaba el origen del mundo y los fenómenos naturales.
+    El <strong>logos</strong> (λόγος), en cambio, significa razón, palabra racional, discurso lógico.
+  </p>
+  <p>
+    El <strong>paso del mito al logos</strong> es el proceso por el cual, a partir del siglo VII a.C., algunos pensadores griegos
+    comenzaron a buscar explicaciones racionales y naturales del mundo, dejando atrás las narrativas míticas.
+    Este cambio es considerado el momento fundacional de la filosofía y la ciencia occidental.
+  </p>
+
+  <div class="cita">
+    "Por primera vez en la historia del pensamiento humano, alguien intentó explicar el mundo sin dioses." — Werner Jaeger
+  </div>
+
+  <h2>Mito vs. Logos — comparación</h2>
+
+  <div class="dos-columnas">
+    <div class="columna-card mito">
+      <h3>🏛️ Pensamiento Mítico</h3>
+      <ul>
+        <li>Explicaciones basadas en dioses</li>
+        <li>Transmisión oral y tradición</li>
+        <li>No requiere verificación</li>
+        <li>Autoridad: sacerdotes y poetas</li>
+        <li>El origen del mundo: actos divinos</li>
+        <li>Ejemplo: la Teogonía de Hesíodo</li>
+      </ul>
+    </div>
+    <div class="columna-card logos">
+      <h3>🔭 Pensamiento Racional (Logos)</h3>
+      <ul>
+        <li>Explicaciones basadas en la naturaleza</li>
+        <li>Observación y argumentación</li>
+        <li>Busca coherencia lógica</li>
+        <li>Autoridad: la razón misma</li>
+        <li>El origen del mundo: un arjé natural</li>
+        <li>Ejemplo: Tales propone el agua como origen</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>¿Por qué ocurrió este cambio?</h2>
+  <p>
+    El tránsito del mito al logos no fue repentino ni total. Fue un proceso gradual favorecido por varios factores:
+  </p>
+  <table class="comparativo">
+    <thead>
+      <tr><th>Factor</th><th>Descripción</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Expansión comercial</td><td>El comercio griego con Egipto, Babilonia y Persia abrió el contacto con saberes matemáticos y astronómicos avanzados.</td></tr>
+      <tr><td>Vida urbana en las polis</td><td>Las ciudades-estado favorecieron el debate público, la argumentación y la crítica de ideas.</td></tr>
+      <tr><td>Escritura</td><td>La escritura permitió registrar y comparar ideas, haciendo posible la crítica y el razonamiento sostenido.</td></tr>
+      <tr><td>Cuestionamiento de los mitos</td><td>Pensadores como Jenófanes señalaron que los dioses eran invenciones humanas, debilitando la autoridad mítica.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Video explicativo</h2>
+  <p>Este video explica de forma clara el proceso del paso del mito al logos y su importancia en la historia del pensamiento:</p>
+
+  <div class="video-wrapper">
+    <iframe
+      src="https://www.youtube.com/embed/9W41IhwjQFY"
+      title="Del mito al logos"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h2>Consecuencias del paso al logos</h2>
+  <p>
+    Este cambio de mentalidad tuvo consecuencias enormes para la historia de la humanidad.
+    Sin el logos presocrático no existirían la ciencia, la filosofía ni la lógica tal como las conocemos.
+    Los presocráticos inauguraron la tradición de buscar causas naturales para los fenómenos,
+    de cuestionarlo todo y de construir argumentos para defender las propias ideas.
+  </p>
+
+</main>
+
+<footer>
+  <p>Los Primeros Filósofos — Hipertexto argumentativo — Filosofía griega presocrática</p>
+  <br>
+  <p><strong style="color:#f0c060;">Autores:</strong> Kevin Sarria &nbsp;·&nbsp; Facundo Troncoso</p>
+  <p style="color:#a89878;">6to 2da — Informática &nbsp;·&nbsp; Profesora: Murisengo Luján</p>
+  <br>
+  <p><strong style="color:#f0c060;">Fuentes:</strong></p>
+  <p>
+    <a href="https://es.wikipedia.org/wiki/Presocr%C3%A1ticos" target="_blank" style="color:#c8b98a;">Wikipedia — Presocráticos</a>
+    &nbsp;·&nbsp;
+    <a href="https://youtu.be/9W41IhwjQFY" target="_blank" style="color:#c8b98a;">YouTube — Del mito al logos</a>
+    &nbsp;·&nbsp;
+    <a href="https://plato.stanford.edu/entries/presocratics/" target="_blank" style="color:#c8b98a;">Stanford Encyclopedia of Philosophy</a>
+  </p>
+</footer>
+
+</body>
+</html>

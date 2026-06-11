@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los Primeros Filósofos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f5f0e8;
+      color: #2c2c2c;
+      line-height: 1.75;
+    }
+
+    .portada {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e8d5b0;
+      padding: 2rem;
+    }
+
+    .portada h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f0c060;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+      margin-bottom: 1rem;
+    }
+
+    .portada .subtitulo {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: #c8b98a;
+      margin-bottom: 2rem;
+    }
+
+    .portada .divider {
+      width: 120px;
+      height: 3px;
+      background: #f0c060;
+      margin: 1.5rem auto;
+      border-radius: 2px;
+    }
+
+    .portada .bajada {
+      font-size: 1rem;
+      color: #a89878;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-bajar {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      background: #f0c060;
+      color: #1a1a2e;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(240,192,96,0.3);
+    }
+    .btn-bajar:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,192,96,0.4); }
+
+    .contenido {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .contenido h2 {
+      font-size: 1.8rem;
+      color: #5a3e1b;
+      border-left: 5px solid #f0c060;
+      padding-left: 0.8rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .contenido p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    a.hiper {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #f0c060;
+      padding: 0.2rem 0.7rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    a.hiper:hover { background: #f0c060; color: #1a1a2e; }
+
+    .hiperlinks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .hiper-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      text-decoration: none;
+      color: #2c2c2c;
+      border-top: 4px solid #f0c060;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hiper-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+    .hiper-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hiper-card .label { font-weight: bold; font-size: 1rem; color: #5a3e1b; }
+    .hiper-card .desc { font-size: 0.85rem; color: #777; margin-top: 0.3rem; }
+
+    .filosofos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .filo-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      text-decoration: none;
+      color: #2c2c2c;
+      transition: transform 0.2s;
+      padding: 1.2rem 0.8rem;
+      border-top: 4px solid #f0c060;
+    }
+    .filo-card:hover { transform: scale(1.04); }
+    .filo-card .filo-emoji { font-size: 2.5rem; margin-bottom: 0.4rem; }
+    .filo-card .nombre { font-weight: bold; font-size: 0.95rem; color: #5a3e1b; margin-bottom: 0.3rem; }
+    .filo-card .arje-tag { font-size: 0.82rem; color: #777; margin-bottom: 0.4rem; }
+    .filo-card .filo-desc { font-size: 0.78rem; color: #555; line-height: 1.4; }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      margin: 1.5rem 0;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    .mapa-img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      margin: 1rem 0;
+    }
+
+    table.comparativo {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table.comparativo thead { background: #1a1a2e; color: #f0c060; }
+    table.comparativo th, table.comparativo td { padding: 0.8rem 1rem; text-align: left; }
+    table.comparativo tbody tr:nth-child(even) { background: #f9f5ee; }
+    table.comparativo tbody tr:hover { background: #fef3d0; }
+
+    .ideas-box {
+      background: #1a1a2e;
+      color: #e8d5b0;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0;
+    }
+    .ideas-box h3 { color: #f0c060; margin-bottom: 1rem; font-size: 1.2rem; }
+    .ideas-box ul { list-style: none; padding: 0; }
+    .ideas-box ul li { padding: 0.4rem 0; padding-left: 1.4rem; position: relative; font-size: 0.97rem; }
+    .ideas-box ul li::before { content: '✦'; position: absolute; left: 0; color: #f0c060; }
+
+    .qr-section {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .qr-section img { width: 120px; height: 120px; border-radius: 8px; }
+    .qr-section .qr-text h3 { color: #5a3e1b; margin-bottom: 0.4rem; }
+    .qr-section .qr-text p { font-size: 0.9rem; color: #666; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #1a1a2e;
+      color: #a89878;
+      font-size: 0.85rem;
+    }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<section class="portada" id="inicio">
+  <div>
+    <p class="subtitulo">Hipertexto · Texto Argumentativo</p>
+    <div class="divider"></div>
+    <h1>Los Primeros Filósofos</h1>
+    <div class="divider"></div>
+    <p class="bajada">
+      Un recorrido por los pensadores que transformaron la explicación del mundo:<br>
+      del mito a la razón, del relato divino a la búsqueda del principio de todas las cosas.
+    </p>
+    <a href="#texto" class="btn-bajar">▼ Leer el texto</a>
+  </div>
+</section>
+
+<main class="contenido" id="texto">
+
+  <h2>Filósofos de la naturaleza: los <a href="presocraticos.html" class="hiper">Presocráticos</a></h2>
+
+  <p>
+    La filosofía occidental nació en la antigua Grecia gracias a un grupo de pensadores conocidos con varios nombres:
+    <a href="presocraticos.html" class="hiper">Presocráticos</a>,
+    filósofos de la naturaleza o filósofos jonios. Su mayor aporte fue protagonizar el célebre paso del
+    <a href="mito-logos.html" class="hiper">mito al logos</a>,
+    es decir, abandonar las explicaciones basadas en dioses y relatos sagrados para reemplazarlas por explicaciones racionales y observables.
+  </p>
+
+  <p>
+    El gran problema que estos pensadores intentaron resolver fue el del
+    <a href="arje.html" class="hiper">arjé (ἀρχή)</a>,
+    el principio o sustancia fundamental del universo, aquello de lo que todo está hecho y a lo que todo regresa.
+    Cada filósofo propuso su propia respuesta: para Tales era el agua; para Anaxímenes, el aire;
+    para Heráclito, el fuego; para Demócrito, los átomos; para Empédocles, los cuatro elementos.
+  </p>
+
+  <p>
+    Esta búsqueda racional marcó una diferencia radical con el pensamiento mitológico anterior.
+    Mientras el mito explicaba el origen del mundo a través de narrativas protagonizadas por deidades,
+    el pensamiento filosófico se apoyó en la <strong>observación</strong>, la <strong>razón</strong>
+    y la búsqueda de <strong>leyes naturales</strong> que fueran universales y verificables.
+  </p>
+
+  <p>
+    Entre los <a href="representantes.html" class="hiper">principales representantes</a> se encuentran
+    Tales de Mileto, Anaxímenes, Heráclito, Demócrito y Empédocles.
+    Aunque sus respuestas fueron distintas e incluso contradictorias entre sí, todos compartieron el mismo impulso:
+    explicar el cosmos sin recurrir a lo sobrenatural, sentando así las bases del pensamiento científico y filosófico occidental.
+  </p>
+
+  <h2>Diferencia con el pensamiento mitológico</h2>
+
+  <table class="comparativo">
+    <thead>
+      <tr>
+        <th>Aspecto</th>
+        <th>🏛️ Pensamiento Mitológico</th>
+        <th>🔭 Pensamiento Filosófico (Logos)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Explicación del mundo</td><td>Relatos de dioses y héroes</td><td>Principios naturales y racionales</td></tr>
+      <tr><td>Método</td><td>Tradición oral, fe</td><td>Observación, razón, argumentación</td></tr>
+      <tr><td>Origen del cosmos</td><td>Actos de deidades (ej. Zeus, Gea)</td><td>Un arjé material o abstracto</td></tr>
+      <tr><td>Verificación</td><td>No es necesaria</td><td>Se busca coherencia lógica</td></tr>
+      <tr><td>Autoridad</td><td>Los dioses y los sacerdotes</td><td>La razón y la naturaleza</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Explora más: hipervínculos</h2>
+
+  <div class="hiperlinks-grid">
+    <a class="hiper-card" href="presocraticos.html">
+      <div class="icon">📜</div>
+      <div class="label">Presocráticos</div>
+      <div class="desc">Todos los nombres que reciben y su contexto histórico</div>
+    </a>
+    <a class="hiper-card" href="mito-logos.html">
+      <div class="icon">🎥</div>
+      <div class="label">Mito al Logos</div>
+      <div class="desc">Video explicativo del paso del mito al pensamiento racional</div>
+    </a>
+    <a class="hiper-card" href="arje.html">
+      <div class="icon">🌀</div>
+      <div class="label">Arjé (ἀρχή)</div>
+      <div class="desc">¿Qué significa el principio fundamental del universo?</div>
+    </a>
+    <a class="hiper-card" href="representantes.html">
+      <div class="icon">🧠</div>
+      <div class="label">Representantes</div>
+      <div class="desc">Los principales filósofos presocráticos y sus ideas</div>
+    </a>
+    <a class="hiper-card" href="#ideas">
+      <div class="icon">💡</div>
+      <div class="label">Ideas clave</div>
+      <div class="desc">Resumen de los conceptos más importantes</div>
+    </a>
+    <a class="hiper-card" href="#mapa">
+      <div class="icon">🗺️</div>
+      <div class="label">Mapa conceptual</div>
+      <div class="desc">Organización visual de los presocráticos</div>
+    </a>
+  </div>
+
+  <h2 id="mito-logos">Del mito al logos</h2>
+
+  <p>
+    El <strong>logos</strong> (λόγος) significa razón, palabra, discurso racional. El tránsito del mito al logos
+    representa el momento en que los griegos dejaron de explicar la realidad con historias de dioses
+    y comenzaron a buscar causas naturales. Este es considerado el nacimiento de la filosofía y la ciencia.
+  </p>
+
+  <div class="video-wrapper">
+    <iframe
+      src="https://www.youtube.com/embed/9W41IhwjQFY"
+      title="Del mito al logos"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <h2 id="arje">¿Qué es el arjé (ἀρχή)?</h2>
+
+  <p>
+    El término griego <strong>arjé</strong> (también escrito <em>arché</em>) significa literalmente "origen", "principio" o "comienzo".
+    Para los filósofos presocráticos era la sustancia primordial de la que todo lo existente está compuesto
+    y a la que todo vuelve. Era la respuesta a la pregunta: <em>¿de qué está hecho todo?</em>
+  </p>
+
+  <table class="comparativo">
+    <thead>
+      <tr><th>Filósofo</th><th>Arjé propuesto</th><th>Fundamento</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tales de Mileto</td><td>💧 Agua</td><td>Todo ser vivo necesita agua; el agua cambia de forma</td></tr>
+      <tr><td>Anaxímenes</td><td>💨 Aire</td><td>El aire, al condensarse o rarefacerse, origina todo</td></tr>
+      <tr><td>Heráclito</td><td>🔥 Fuego</td><td>El fuego simboliza el cambio constante (panta rei)</td></tr>
+      <tr><td>Empédocles</td><td>🌍🌊🔥💨 Cuatro elementos</td><td>Tierra, agua, fuego y aire combinados por amor/odio</td></tr>
+      <tr><td>Demócrito</td><td>⚛️ Átomos</td><td>Partículas indivisibles e invisibles forman toda la materia</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Para ampliar el concepto de arjé:
+    <a href="arje.html" class="hiper">Arjé — página completa</a>
+    &nbsp;|&nbsp;
+    <a href="https://es.wikipedia.org/wiki/Arj%C3%A9" target="_blank" class="hiper">Wikipedia: Arjé</a>
+  </p>
+
+  <h2 id="representantes">Principales filósofos presocráticos</h2>
+
+  <p>Hacé clic en cada uno para saber más:</p>
+
+  <div class="filosofos-grid">
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">💧</div>
+      <div class="nombre">Tales de Mileto</div>
+      <div class="arje-tag">Arjé: Agua</div>
+      <div class="filo-desc">Primer filósofo occidental. Vivió en Mileto, siglo VI a.C. Propuso que el agua es el origen de todo.</div>
+    </a>
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">💨</div>
+      <div class="nombre">Anaxímenes</div>
+      <div class="arje-tag">Arjé: Aire</div>
+      <div class="filo-desc">Discípulo de Anaximandro. El aire, al condensarse o rarefacerse, da origen a todas las cosas.</div>
+    </a>
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">🔥</div>
+      <div class="nombre">Heráclito</div>
+      <div class="arje-tag">Arjé: Fuego</div>
+      <div class="filo-desc">Filósofo de Éfeso. Famoso por "panta rei" (todo fluye). El fuego simboliza el cambio constante.</div>
+    </a>
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">⚛️</div>
+      <div class="nombre">Demócrito</div>
+      <div class="arje-tag">Arjé: Átomos</div>
+      <div class="filo-desc">Creador del atomismo. Todo está formado por partículas indivisibles e invisibles llamadas átomos.</div>
+    </a>
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">🌍</div>
+      <div class="nombre">Empédocles</div>
+      <div class="arje-tag">Arjé: 4 Elementos</div>
+      <div class="filo-desc">Propuso cuatro raíces: tierra, agua, fuego y aire, unidas o separadas por amor y odio.</div>
+    </a>
+    <a class="filo-card" href="representantes.html">
+      <div class="filo-emoji">♾️</div>
+      <div class="nombre">Anaximandro</div>
+      <div class="arje-tag">Arjé: Ápeiron</div>
+      <div class="filo-desc">Discípulo de Tales. El ápeiron es algo indefinido e infinito, origen de todas las cosas.</div>
+    </a>
+  </div>
+
+  <h2 id="mapa">Mapa conceptual: Los Presocráticos</h2>
+
+  <p>Visualización de las relaciones entre los conceptos clave del período presocrático:</p>
+
+  <div style="background:#1a1a2e; border-radius:12px; padding:2rem; margin:1rem 0;">
+    <svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg" style="width:100%; font-family:Georgia,serif;">
+
+      <ellipse cx="430" cy="210" rx="90" ry="36" fill="#f0c060" stroke="#c8a840" stroke-width="2"/>
+      <text x="430" y="206" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a1a2e">Presocráticos</text>
+      <text x="430" y="222" text-anchor="middle" font-size="11" fill="#1a1a2e">Del mito al logos</text>
+
+      <!-- Nodo: Arjé -->
+      <ellipse cx="430" cy="80" rx="60" ry="26" fill="#e8d5b0" stroke="#c8a840" stroke-width="1.5"/>
+      <text x="430" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Arjé</text>
+      <text x="430" y="91" text-anchor="middle" font-size="10" fill="#5a3e1b">Principio fundamental</text>
+      <line x1="430" y1="106" x2="430" y2="174" stroke="#f0c060" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <ellipse cx="120" cy="100" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="120" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Tales de Mileto</text>
+      <text x="120" y="112" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: 💧 Agua</text>
+      <line x1="188" y1="112" x2="345" y2="190" stroke="#4a7fc1" stroke-width="1.5"/>
+
+      <ellipse cx="120" cy="210" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="120" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Anaxímenes</text>
+      <text x="120" y="222" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: 💨 Aire</text>
+      <line x1="190" y1="210" x2="340" y2="210" stroke="#4a7fc1" stroke-width="1.5"/>
+
+
+      <ellipse cx="120" cy="320" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="120" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Anaximandro</text>
+      <text x="120" y="332" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: ♾️ Ápeiron</text>
+      <line x1="188" y1="308" x2="345" y2="232" stroke="#4a7fc1" stroke-width="1.5"/>
+
+
+      <ellipse cx="740" cy="100" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="740" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Heráclito</text>
+      <text x="740" y="112" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: 🔥 Fuego</text>
+      <line x1="672" y1="112" x2="515" y2="190" stroke="#4a7fc1" stroke-width="1.5"/>
+
+
+      <ellipse cx="740" cy="210" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="740" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Empédocles</text>
+      <text x="740" y="222" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: 🌍 4 Elementos</text>
+      <line x1="670" y1="210" x2="520" y2="210" stroke="#4a7fc1" stroke-width="1.5"/>
+
+
+      <ellipse cx="740" cy="320" rx="70" ry="28" fill="#0f3460" stroke="#f0c060" stroke-width="1.5"/>
+      <text x="740" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="#f0c060">Demócrito</text>
+      <text x="740" y="332" text-anchor="middle" font-size="10" fill="#c8b98a">Arjé: ⚛️ Átomos</text>
+      <line x1="672" y1="308" x2="515" y2="232" stroke="#4a7fc1" stroke-width="1.5"/>
+
+
+      <ellipse cx="430" cy="360" rx="65" ry="26" fill="#e8d5b0" stroke="#c8a840" stroke-width="1.5"/>
+      <text x="430" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a2e">Logos</text>
+      <text x="430" y="371" text-anchor="middle" font-size="10" fill="#5a3e1b">Razón / Observación</text>
+      <line x1="430" y1="334" x2="430" y2="246" stroke="#f0c060" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    </svg>
+  </div>
+
+  <div class="ideas-box" id="ideas">
+    <h3>💡 Principales ideas — resumen rápido</h3>
+    <ul>
+      <li>Los presocráticos son los primeros filósofos de Occidente (siglos VII–V a.C.).</li>
+      <li>También se los llama filósofos de la naturaleza o filósofos jonios.</li>
+      <li>Su gran aporte: el paso del <strong>mito al logos</strong> — de los dioses a la razón.</li>
+      <li>Buscaron el <strong>arjé</strong>: el principio o sustancia fundamental del universo.</li>
+      <li>Cada uno propuso un arjé distinto: agua, aire, fuego, átomos, cuatro elementos.</li>
+      <li>Se diferenciaron del pensamiento mitológico por usar observación y razón.</li>
+      <li>Sentaron las bases del pensamiento científico y filosófico occidental.</li>
+    </ul>
+  </div>
+ 
+  <h2>Código QR — Accedé desde tu celular</h2>
+
+  <div class="qr-section">
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://youtu.be/9W41IhwjQFY%3Fsi%3Dymt9_J48CNPIae_p"
+      alt="QR al video sobre el mito al logos"
+    />
+    <div class="qr-text">
+      <h3>Video: Del Mito al Logos</h3>
+      <p>Escaneá este código QR con tu celular para ver el video explicativo directamente en YouTube.</p>
+      <p style="margin-top:0.4rem; font-size:0.82rem; color:#aaa;">youtube.com · youtu.be/9W41IhwjQFY</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Los Primeros Filósofos — Hipertexto argumentativo — Filosofía griega presocrática</p>
+  <br>
+  <p><strong style="color:#f0c060;">Autores:</strong> Kevin Sarria &nbsp;·&nbsp; Facundo Troncoso</p>
+  <p style="color:#a89878;">6to 2da — Informática</p>
+  <p style="color:#a89878;">Profesora: Murisengo Luján</p>
+  <br>
+  <p><strong style="color:#f0c060;">Fuentes consultadas:</strong></p>
+  <p>
+    <a href="https://es.wikipedia.org/wiki/Presocr%C3%A1ticos" target="_blank" style="color:#c8b98a;">Wikipedia — Presocráticos</a>
+    &nbsp;·&nbsp;
+    <a href="https://es.wikipedia.org/wiki/Arj%C3%A9" target="_blank" style="color:#c8b98a;">Wikipedia — Arjé</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.philosophica.info/voces/arche/Arche.html" target="_blank" style="color:#c8b98a;">Philosophica — Arché</a>
+    &nbsp;·&nbsp;
+    <a href="https://youtu.be/9W41IhwjQFY" target="_blank" style="color:#c8b98a;">YouTube — Del mito al logos</a>
+  </p>
+</footer>
+
+</body>
+</html>

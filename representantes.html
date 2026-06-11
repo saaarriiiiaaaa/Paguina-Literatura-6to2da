@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Representantes — Los Primeros Filósofos</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; background: #f5f0e8; color: #2c2c2c; line-height: 1.75; }
+
+    .portada {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e8d5b0;
+      padding: 2rem;
+    }
+    .portada h1 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: 0.08em; text-transform: uppercase; color: #f0c060; text-shadow: 0 2px 12px rgba(0,0,0,0.6); margin-bottom: 1rem; }
+    .portada .subtitulo { font-size: 1.1rem; font-style: italic; color: #c8b98a; }
+    .portada .divider { width: 120px; height: 3px; background: #f0c060; margin: 1.2rem auto; border-radius: 2px; }
+
+    .btn-volver {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.6rem;
+      background: #f0c060;
+      color: #1a1a2e;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-volver:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,192,96,0.4); }
+
+    .contenido { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .contenido h2 { font-size: 1.8rem; color: #5a3e1b; border-left: 5px solid #f0c060; padding-left: 0.8rem; margin: 2.5rem 0 1rem; }
+    .contenido p { margin-bottom: 1.2rem; font-size: 1.05rem; text-align: justify; }
+
+    .filo-ficha {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.1);
+      margin: 2rem 0;
+      overflow: hidden;
+      border-top: 5px solid #f0c060;
+    }
+    .filo-ficha-header {
+      background: #1a1a2e;
+      color: #f0c060;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .filo-ficha-header .emoji { font-size: 2.5rem; }
+    .filo-ficha-header .info h3 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+    .filo-ficha-header .info .fechas { color: #c8b98a; font-size: 0.9rem; font-style: italic; }
+    .filo-ficha-header .info .arje-badge {
+      display: inline-block;
+      background: #f0c060;
+      color: #1a1a2e;
+      padding: 0.15rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-top: 0.3rem;
+    }
+    .filo-ficha-body { padding: 1.5rem; }
+    .filo-ficha-body p { margin-bottom: 0.8rem; font-size: 1rem; }
+    .filo-ficha-body .frase {
+      background: #f5f0e8;
+      border-left: 4px solid #f0c060;
+      padding: 0.8rem 1rem;
+      font-style: italic;
+      color: #5a3e1b;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .filo-ficha-body .dato { font-size: 0.9rem; color: #555; margin-top: 0.5rem; }
+    .filo-ficha-body .dato strong { color: #5a3e1b; }
+
+    footer { text-align: center; padding: 1.5rem; background: #1a1a2e; color: #a89878; font-size: 0.85rem; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p class="subtitulo">Los Primeros Filósofos</p>
+    <div class="divider"></div>
+    <h1>Principales Representantes</h1>
+    <div class="divider"></div>
+    <p class="subtitulo">Los filósofos presocráticos y sus ideas fundamentales</p>
+    <a href="index.html" class="btn-volver">← Volver al inicio</a>
+  </div>
+</section>
+
+<main class="contenido">
+
+  <h2>Los filósofos presocráticos</h2>
+  <p>
+    A continuación se presenta una ficha detallada de cada uno de los principales filósofos presocráticos,
+    con su época, lugar de origen, arjé propuesto, ideas principales y frases célebres.
+  </p>
+
+  <!-- TALES -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">💧</div>
+      <div class="info">
+        <h3>Tales de Mileto</h3>
+        <div class="fechas">~624 – 546 a.C. · Mileto, Asia Menor</div>
+        <span class="arje-badge">Arjé: Agua</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Considerado el <strong>primer filósofo de la historia occidental</strong>. Fue matemático, astrónomo y pensador.
+        Predijo un eclipse solar en el 585 a.C., lo que le dio gran renombre. También se lo recuerda por calcular la altura
+        de las pirámides egipcias usando la sombra y la proporcionalidad.
+      </p>
+      <p>
+        Propuso que el <strong>agua</strong> es el principio de todas las cosas, basándose en la observación de que todo ser
+        vivo necesita agua para existir, que la Tierra flota sobre el agua y que el agua puede adoptar múltiples formas
+        (líquido, vapor, hielo).
+      </p>
+      <div class="dato"><strong>Escuela:</strong> Milesiana &nbsp;|&nbsp; <strong>Disciplinas:</strong> Filosofía, matemáticas, astronomía</div>
+      <div class="frase">"El agua es el principio de todas las cosas."</div>
+    </div>
+  </div>
+
+  <!-- ANAXIMANDRO -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">♾️</div>
+      <div class="info">
+        <h3>Anaximandro</h3>
+        <div class="fechas">~610 – 546 a.C. · Mileto, Asia Menor</div>
+        <span class="arje-badge">Arjé: Ápeiron (lo indefinido)</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Discípulo de Tales y maestro de Anaxímenes. Fue el primero en escribir un tratado filosófico en prosa.
+        Propuso que el origen de todo no podía ser ningún elemento concreto como el agua, sino algo <strong>indefinido e infinito</strong>
+        que llamó <em>ápeiron</em> (ἄπειρον: sin límite).
+      </p>
+      <p>
+        De ese ápeiron surgirían los contrarios (frío/caliente, seco/húmedo) que al combinarse generan todo lo que existe.
+        También elaboró uno de los primeros mapas del mundo conocido y teorías sobre el origen de los seres vivos.
+      </p>
+      <div class="dato"><strong>Escuela:</strong> Milesiana &nbsp;|&nbsp; <strong>Aporte especial:</strong> Primer tratado filosófico en prosa</div>
+      <div class="frase">"El principio de todas las cosas es lo indefinido."</div>
+    </div>
+  </div>
+
+  <!-- ANAXÍMENES -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">💨</div>
+      <div class="info">
+        <h3>Anaxímenes de Mileto</h3>
+        <div class="fechas">~586 – 526 a.C. · Mileto, Asia Menor</div>
+        <span class="arje-badge">Arjé: Aire</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Discípulo de Anaximandro. Volvió a un arjé concreto, pero más sofisticado que el agua de Tales.
+        Propuso el <strong>aire</strong> como principio de todo, explicando los cambios mediante dos procesos:
+        la <em>condensación</em> (el aire se enfría y se vuelve agua, luego tierra y piedra)
+        y la <em>rarefacción</em> (el aire se calienta y se vuelve fuego).
+      </p>
+      <p>
+        Este mecanismo fue una innovación importante: por primera vez se explicaba el cambio cualitativo
+        (de un elemento a otro) mediante un proceso cuantitativo (mayor o menor concentración).
+      </p>
+      <div class="dato"><strong>Escuela:</strong> Milesiana &nbsp;|&nbsp; <strong>Innovación:</strong> Relacionó cantidad y calidad de la materia</div>
+      <div class="frase">"El aire es el principio de todo: por condensación y rarefacción origina todas las cosas."</div>
+    </div>
+  </div>
+
+  <!-- HERÁCLITO -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">🔥</div>
+      <div class="info">
+        <h3>Heráclito de Éfeso</h3>
+        <div class="fechas">~535 – 475 a.C. · Éfeso, Asia Menor</div>
+        <span class="arje-badge">Arjé: Fuego</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Conocido como "el oscuro" por su estilo enigmático y difícil. Propuso el <strong>fuego</strong> como arjé
+        no por ser un elemento material concreto, sino por representar el <em>cambio constante</em>.
+        Su frase más famosa, <em>"panta rei"</em> (todo fluye), resume su filosofía:
+        nada permanece, todo está en movimiento.
+      </p>
+      <p>
+        También introdujo el concepto de <strong>logos</strong> como la razón o ley universal que gobierna el cambio,
+        una unidad de contrarios que da orden al universo. Fue pionero en la dialéctica y la filosofía del devenir.
+      </p>
+      <div class="dato"><strong>Apodo:</strong> "El oscuro" &nbsp;|&nbsp; <strong>Concepto clave:</strong> Panta rei (todo fluye)</div>
+      <div class="frase">"No es posible bañarse dos veces en el mismo río."</div>
+    </div>
+  </div>
+
+  <!-- EMPÉDOCLES -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">🌍</div>
+      <div class="info">
+        <h3>Empédocles de Agrigento</h3>
+        <div class="fechas">~495 – 435 a.C. · Agrigento, Sicilia</div>
+        <span class="arje-badge">Arjé: Cuatro elementos</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Rechazó la idea de un único arjé y propuso <strong>cuatro "raíces" eternas e inmutables</strong>:
+        tierra, agua, fuego y aire. Ninguno se crea ni se destruye; todo lo que existe es una combinación de estos cuatro.
+        Los cambios se deben a dos fuerzas opuestas: el <em>amor</em> (que une) y el <em>odio</em> (que separa).
+      </p>
+      <p>
+        Su teoría fue muy influyente y perduró hasta el Renacimiento como base de la medicina (los cuatro humores)
+        y la química antigua. También describió con notable precisión el funcionamiento del ojo humano y la circulación de la sangre.
+      </p>
+      <div class="dato"><strong>Lugar:</strong> Sicilia &nbsp;|&nbsp; <strong>Influencia:</strong> Teoría de los cuatro humores en medicina</div>
+      <div class="frase">"Todo nace y todo muere, pero los cuatro elementos son eternos."</div>
+    </div>
+  </div>
+
+  <!-- DEMÓCRITO -->
+  <div class="filo-ficha">
+    <div class="filo-ficha-header">
+      <div class="emoji">⚛️</div>
+      <div class="info">
+        <h3>Demócrito de Abdera</h3>
+        <div class="fechas">~460 – 370 a.C. · Abdera, Tracia</div>
+        <span class="arje-badge">Arjé: Átomos</span>
+      </div>
+    </div>
+    <div class="filo-ficha-body">
+      <p>
+        Junto con su maestro Leucipo, desarrolló el <strong>atomismo</strong>: la teoría de que toda la materia
+        está compuesta por partículas indivisibles, eternas e invisibles llamadas <em>átomos</em> (ἄτομον: indivisible),
+        que se mueven en el vacío y se combinan de distintas formas para crear todo lo que existe.
+      </p>
+      <p>
+        Esta es la teoría presocrática más cercana a la ciencia moderna. El concepto de átomo fue retomado
+        por John Dalton en el siglo XIX y forma la base de la física y la química contemporáneas.
+        Demócrito también fue conocido como "el filósofo que ríe", opuesto a Heráclito que lloraba por la condición humana.
+      </p>
+      <div class="dato"><strong>Apodo:</strong> "El filósofo que ríe" &nbsp;|&nbsp; <strong>Legado:</strong> Anticipó la física atómica moderna</div>
+      <div class="frase">"Solo existen los átomos y el vacío; todo lo demás es opinión."</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Los Primeros Filósofos — Hipertexto argumentativo — Filosofía griega presocrática</p>
+  <br>
+  <p><strong style="color:#f0c060;">Autores:</strong> Kevin Sarria &nbsp;·&nbsp; Facundo Troncoso</p>
+  <p style="color:#a89878;">6to 2da — Informática &nbsp;·&nbsp; Profesora: Murisengo Luján</p>
+  <br>
+  <p><strong style="color:#f0c060;">Fuentes:</strong></p>
+  <p>
+    <a href="https://es.wikipedia.org/wiki/Presocr%C3%A1ticos" target="_blank" style="color:#c8b98a;">Wikipedia — Presocráticos</a>
+    &nbsp;·&nbsp;
+    <a href="https://es.wikipedia.org/wiki/Tales_de_Mileto" target="_blank" style="color:#c8b98a;">Wikipedia — Tales</a>
+    &nbsp;·&nbsp;
+    <a href="https://es.wikipedia.org/wiki/Her%C3%A1clito" target="_blank" style="color:#c8b98a;">Wikipedia — Heráclito</a>
+    &nbsp;·&nbsp;
+    <a href="https://es.wikipedia.org/wiki/Dem%C3%B3crito" target="_blank" style="color:#c8b98a;">Wikipedia — Demócrito</a>
+    &nbsp;·&nbsp;
+    <a href="https://plato.stanford.edu/entries/presocratics/" target="_blank" style="color:#c8b98a;">Stanford Encyclopedia of Philosophy</a>
+  </p>
+</footer>
+
+</body>
+</html>
